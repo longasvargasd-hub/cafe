@@ -1,208 +1,219 @@
-@import
-url('https://fonts.googleapis.com/css2?family=Miniver&family=Ribeye&family=Righteous&display=swap');
-body{
-    background-color: #252525;
-}
-.container-header {
-    display: flex; 
-    justify-content: space-between;
-    align-items: center; 
-    padding: 10px; 
-    background: #3b141c;
-}
-.logo a {
-    text-decoration: none;
-    color: #fff;
-    font-size: 25px;
-    font-family: miniver, sans-serif;
+:root {
+  --card-start: rgba(59,20,28,0.95);
+  --card-end: rgba(32,10,14,0.88);
 }
 
-nav {
-    display: flex;
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* Sección menú */
+.menu {
+  padding-top: var(--header-offset);
+  padding-bottom: 60px;
+  text-align: center;
 }
 
-nav ul {
-    list-style: none; 
-    padding: 0;
-    margin: 0;
-    display: flex;
+.titulo-menu{
+  font-family:'Righteous',cursive;
+  font-size:34px;
+  margin-top:6px;
+}
+.subrayado{
+  width:72px;height:5px;background:var(--accent);margin:14px auto 34px;border-radius:4px;
 }
 
-nav ul li {
-    margin-right: 20px; 
+/* Grid de tarjetas */
+.contenedor-menu{
+  max-width:1200px;margin:0 auto;padding:0 20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+  align-items:start;
 }
 
-nav ul li a {
-    text-decoration: none; 
-    color: white; 
-    font-size: 18px; 
-    padding: 10px 15px;
-    border-radius:25px;
-
-}
-nav ul li a:hover{
-    color: #3b141c;
-    background-color: #f3961c;
-    transition: background-color 0.3s, color 0.3s;
-}
-.carrito {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  font-size: 28px;
-  color: white;
-  cursor: pointer;
+/* Tarjeta */
+.card{
+  background: linear-gradient(180deg, var(--card-start), var(--card-end));
+  border-radius:14px;
+  padding:22px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-height:360px;
+  transition:transform .25s cubic-bezier(.2,.9,.2,1), box-shadow .25s;
+  overflow:hidden;
 }
 
-.carrito #contador-carrito {
-  position: absolute;
-  top: -8px;
-  right: -10px;
-  background: #f3961c;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 50%;
+/* centro especial (opcional) */
+.card-center{justify-self:center}
+
+/* Imagen dentro de la tarjeta con fondo sutil */
+.card-media{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:14px 0 6px;
+}
+.card-media img{
+  width:160px;
+  height:auto;
+  display:block;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.45));
+  transform: translateY(-6px);
 }
 
-.caja{
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-    height: 100vh;
-    padding: 50px;
-}
-h1{
-    text-align: center;
-    color: #fff;
-}
-h2{
-  color: #;
-}
+/* Contenido */
+.card-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.card h3{font-size:18px;color:#fff;margin-top:6px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;padding:0 6px}
 
-.ecard{
-    
-    min-width: 300px;
-    max-width: 400px;
-    min-height: 450px;
-    background: linear-gradient(to bottom, #240e12, #531624);
-    border-radius: 35px;
-    width: 300px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: center;
-    padding: 20px 20px 70px 20px;
-    transition: transform 0.3s ease, background 0.5s ease;
-}
-.ecard:hover{
-    transform: scale(1.05);
-    background: #520816b4;
-    box-shadow: 0 8px 16px rgb(0,0,0);
-}
-.text{
-    margin: 0.5rem 0;
-    color: #fff;
-}
-.text h2{
-    font-size: 1.2 rem;
-    margin-bottom: 0.5rem;
-    min-height: 40px;
-}
-
-img{
-    align-self: center;
-    padding: 15px 15px 10px 1px;
-    min-width: 100px;
-    max-width: 100%;
-    border-radius: 30px;
-
-}
-.boton {
-  display: flex;
-  justify-content: center; 
-  gap: 10px;                
-  margin-top: auto;         
-}
-
-.comprar,
-.detalle {
-  background:#f3961c;
-  color: #fff;
+/* Botones (importante: no se ponen negros al hover) */
+.card-actions{display:flex;gap:12px;justify-content:center;padding-top:8px}
+.btn{
+  background:var(--accent);
+  color:#2b0f0f;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:8px;
+  font-weight:700;
+  transition:background .15s, transform .12s, color .12s;
+  display:inline-block;
   border: none;
-  padding: 25px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
+  cursor:pointer;
+  box-shadow: 0 6px 14px rgba(243,150,28,0.12);
+}
+.btn:hover,
+.btn:focus{
+  background:var(--accent-hover);
+  color:#fff;
+  transform:translateY(-3px);
+  box-shadow: 0 10px 22px rgba(230,118,0,0.14);
+}
+.btn.btn-outline{
+  background:rgba(243,150,28,0.12);
+  color:var(--accent);
+  box-shadow:none;
+  border:1px solid rgba(243,150,28,0.14);
+}
+.btn.btn-outline:hover{
+  background:var(--accent-hover);
+  color:#fff;
+  border-color:transparent;
 }
 
-.comprar:hover {
-  background: #252525;
+/* Hover tarjeta */
+.card:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,0.65)}
+
+/* Responsive tweaks */
+@media (max-width:900px){
+  .card{min-height:340px}
+  .card-media img{width:140px}
+}
+@media (max-width:560px){
+  .navegacion ul{gap:12px}
+  .contenedor-header header{padding:10px}
+  .contenedor-menu{gap:18px}
+  .card{padding:18px;min-height:360px}
+  .card-media img{width:120px}
+  .titulo-menu{font-size:28px}
 }
 
-.detalle:hover {
-  background: #252525;
-  color: #fff;
+/* === MENÚ HAMBURGUESA + CARRITO RESPONSIVE (versión corregida) === */
+
+/* Ocultar ícono hamburguesa en PC */
+.menu-toggle {
+  display: none;
 }
-#menu-toggle{
-    display: none;
-}
-.menu-icon{
-    display: none;
-    font-size: 24px;
-    cursor: pointer;
-    color:   #7b58da;
-    margin-left: auto;
-    border-radius: 20px;
-}
-/*RESPONSIVE*/
-@media(max-width: 768px) {
-  /* ícono hamburguesa */
-  .menu-icon {
+
+/* Estilos para móviles y tablets */
+@media (max-width: 1024px) {
+
+  /* Botón hamburguesa */
+  .menu-toggle {
     display: block;
-    font-size: 28px;
-    cursor: pointer;
-    color: #f3961c;
-    position: absolute;
-    right: 70px;
-    top: 15px;
-    z-index: 300;
-  }
-
-  /* menú oculto */
-  .nav ul {
-    display: none;
-    flex-direction: column;
-    background-color: rgba(64, 60, 75, 0.95);
-    position: absolute;
-    top: 60px;
+    position: fixed;
+    top: 18px;
     right: 20px;
-    width: 200px;
-    padding: 10px 0;
-    border-radius: 6px;
-    box-shadow: 0 4px 10px rgba(15, 5, 43, 0.8);
-    z-index: 250;
+    background: rgba(59, 20, 28, 0.5);
+    backdrop-filter: blur(8px);
+    border: none;
+    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 8px;
+    z-index: 300; /* siempre arriba de todo */
   }
 
-  /* mostrar menú al activar */
-  #menu-toggle:checked ~ .nav ul {
-    display: flex;
-  }
-
-  .nav ul li {
-    margin: 5px 0;
-  }
-
-  .nav ul li a {
+  .menu-toggle i {
+    font-size: 22px;
     color: #fff;
-    padding: 10px 15px;
-    display: block;
-    text-align: left;
   }
-  
+
+  /* Menú lateral oculto por defecto */
+  .navegacion {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    width: 70%;
+    max-width: 300px;
+    height: calc(100vh - var(--header-height));
+    background: rgba(59, 20, 28, 0.85);
+    backdrop-filter: blur(12px);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 200;
+  }
+
+  .navegacion.activa {
+    transform: translateX(0);
+  }
+
+  .navegacion ul {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .navegacion a {
+    font-size: 18px;
+  }
+
+  /* Ajuste del header */
+  .contenedor-header header {
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .carrito {
+    position: fixed;
+    top: 9px;
+    right: 75px; /* se separa del botón hamburguesa */
+    background: var(--accent);
+    color: var(--text-dark);
+    padding: 6px 10px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    z-index: 250;
+    font-size: 14px;
+    transform: scale(0.9); /* tamaño más discreto */
+    transition: all 0.2s ease;
+  }
+
+  .carrito:hover {
+    transform: scale(1);
+  }
+
+  .carrito i {
+    font-size: 16px;
+  }
+
+  #contador {
+    font-size: 13px;
+    padding: 2px 6px;
+  }
 }
-
-
-

@@ -1,116 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./css/menu.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://kit.fontawesome.com/bdc4e23805.js" crossorigin="anonymous"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Menú - Cafetería</title>
 
 
-    <title>Coffee web</title>
+  <link rel="stylesheet" href="./css/header.css">
+  <link rel="stylesheet" href="./css/menu.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<div class="container-header">
-            <div class="logo">
-                <a href="#">☕Coffee</a>
-            </div>
-                        <input type="checkbox" id="menu-toggle"/>
-            <label for="menu-toggle" class="menu-icon">
-                <i class="fa-solid fa-bars"></i>
-            </label>
-            
-        <nav class="nav">
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./menu.html">Menu</a></li>
-                <li><a href="./galeria.html">Galeria</a></li>
-                <li><a href="./contactenos.html">Contactenos</a></li>
-           </ul>
-        <div class="carrito">
-            <i class="fas fa-shopping-cart"></i>
-             <span id="contador-carrito">0</span>
-        </div>
- 
-        </nav>
-          
-    </div>
 <body>
-    <h1>OUR MENU</h1>
-    <section class="caja">
+ 
+  <div class="contenedor-header">
+    <header>
+      
+      <div class="logo">
+        <a href="#">☕ Café</a>
+      </div>
 
-        <div class="ecard">
-           <img src="img/hot-beverages.png" alt="coffee"> 
-           <div class="text">
-           <h2>Bebidas Calientes</h2>
-           <p>Amplia variedad de cafés calientes al vapor para hacerte sentir fresco y ligero</p>
-           </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
+      <div class="nav-derecha">
+        
+        <nav class="navegacion">
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="./menu.html" class="activo">Menú</a></li>
+            <li><a href="./galeria.html">Galería</a></li>
+            <li><a href="./contactenos.html">Contáctenos</a></li>
+          </ul>
+        </nav>
+        <button class="menu-toggle" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>        
+        
+        <div class="carrito">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="contador">0</span>
         </div>
+      </div>
+    </header>
+  </div>
 
-        <div class="ecard">
-            <img src="img/cold-beverages.png" alt="cold coffee">
-            <div class="text">
-            <h2>Bebidas Frías</h2>
-            <p>Cremoso y espumoso café frío para hacerte sentir fresco.</p>
-            </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
-        </div>
+  
+  <section class="menu" id="menu">
+    <h2 class="titulo-menu">Nuestro Menú</h2>
+    <div class="subrayado"></div>
 
-        <div class="ecard">
-            <img src="img/refreshment.png" alt="refresco">
-            <div class="text">
-            <h2>Refrescos</h2>
-            <p>Bebida refrescante con frutas y hielo para hacerte sentir renovado.</p>
-            </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
+    <div class="contenedor-menu">
+      
+      <article class="card">
+        <div class="card-media">
+          <img src="../IMG/hot-beverages.png" alt="Bebidas calientes">
         </div>
+        <div class="card-body">
+          <h3>Bebidas Calientes</h3>
+          <p>Amplia variedad de cafés calientes al vapor para hacerte sentir fresco y ligero.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
 
-        <div class="ecard">
-            <img src="img/special-combo.png" alt="refresco">
-            <div class="text">
-            <h2>Combos Especiales</h2>
-            <p>La mejor combinación de sabor, rapidez y precio.</p>
-            </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
+      
+      <article class="card">
+        <div class="card-media">
+          <img src="../IMG/cold-beverages.png" alt="Bebidas frías">
         </div>
+        <div class="card-body">
+          <h3>Bebidas Frías</h3>
+          <p>Cremoso y espumoso café frío para hacerte sentir fresco.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
 
-        <div class="ecard">
-            <img src="img/burger-frenchfries.png" alt="hamburger">
-            <div class="text">
-            <h2>Comidas Rápidas</h2>
-            <p>Hamburguesas, pizzas y snacks listos en minutos para disfrutar al instante.</p>
-            </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
+      
+      <article class="card">
+        <div class="card-media">
+          <img src="../IMG/refreshment.png" alt="Refrescos">
         </div>
+        <div class="card-body">
+          <h3>Refrescos</h3>
+          <p>Bebida refrescante con frutas y hielo para sentir renovación.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
 
-        <div class="ecard">
-            <img src="img/desserts.png" alt="helado">
-            <div class="text">
-            <h2>Postres</h2>
-            <p>Postres dulces y deliciosos para endulzar cada momento.</p>
-            </div>
-           <div class="boton">
-           <button class="comprar" >Comprar</button>
-           <button class="detalle" >mas detalles</button>
-           </div>
+     
+      <article class="card">
+        <div class="card-media">
+          <img src="../IMG/special-combo.png" alt="Combos especiales">
         </div>
-    </section>
-    <script src="script.js"></script>
+        <div class="card-body">
+          <h3>Combos Especiales</h3>
+          <p>La mejor combinación de sabor, rapidez y precio.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
+
+     
+      <article class="card">
+        <div class="card-media">
+          <img src="../IMG/burger-frenchfries.png" alt="Comidas rápidas">
+        </div>
+        <div class="card-body">
+          <h3>Comidas Rápidas</h3>
+          <p>Hamburguesas, pizzas y snacks listos en minutos para disfrutar al instante.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
+
+      
+      <article class="card card-center">
+        <div class="card-media">
+          <img src="../IMG/desserts.png" alt="Postres">
+        </div>
+        <div class="card-body">
+          <h3>Postres</h3>
+          <p>Postres dulces y deliciosos para endulzar cada momento.</p>
+          <div class="card-actions">
+            <a class="btn" href="#">Comprar</a>
+            <a class="btn btn-outline" href="#">Más detalles</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  
+  <script src="./js/scrib.js"></script>
 </body>
-
 </html>

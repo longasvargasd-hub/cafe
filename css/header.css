@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600&family=Miniver&family=Righteous&display=swap');
+
+:root {
+  --bg: #111;            
+  --header-bg: #3b141c;  
+  --card-bg: #1f1f1f;
+  --accent: #f3961c;
+  --accent-2: #e67600;
+  --text-light: #fff;
+  --text-dark: #1f0b07;
+
+  
+  --header-height: 64px;   
+  --header-offset: 110px;  /* espacio reservado (usa este en padding-top de secciones) */
+}
+
+/* Base global */
+html,body {
+  height: 100%;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text-light);
+}
+
+/* Header fijo */
+.contenedor-header {
+  background: var(--header-bg);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+.logo a {
+  font-family: 'Righteous', cursive;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.navegacion ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navegacion a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 20px;
+  transition: transform .18s, background .18s;
+  display: inline-block;
+}
+
+.navegacion a:hover {
+  transform: translateY(-2px);
+}
+
+.navegacion a.activo,
+.navegacion a:hover {
+  background: var(--accent);
+  color: var(--text-dark);
+}
+
+/* Header layout */
+.contenedor-header header {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 140px; /* deja espacio para el carrito fijo */
+}
+
+.navegacion {
+  display: flex;
+}
+
+/* Evita que el nav quede oculto por el carrito: espacio a la derecha */
+.nav-derecha {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-left: auto;
+  padding-right: 0; /* antes estaba en 140px, ya no hace falta */
+}
+/* Carrito fijo en la esquina superior derecha del viewport */
+.carrito {
+  position: fixed;    /* FIXED: relativo al viewport, no al nav */
+  top: 12px;          /* separación desde el tope de la ventana */
+  right: 20px;        /* separación desde la derecha de la ventana */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--text-dark);
+  padding: 8px 12px;
+  border-radius: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+  z-index: 9999;      /* siempre por encima */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* hover */
+.carrito:hover {
+  background: var(--accent-2);
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* contador estilo */
+.carrito i { font-size: 18px; display:inline-block; }
+#contador { font-size: 13px; background: #fff; color: var(--text-dark); padding: 3px 7px; border-radius: 50%; font-weight:800; }
+
+/* --- Responsive: reducir tamaño en pantallas pequeñas --- */
+@media (max-width: 760px) {
+  .nav-derecha { padding-right: 110px; gap: 20px; }
+  .carrito { top: 10px; right: 12px; padding: 6px 10px; font-size: 14px; }
+  #contador { font-size: 12px; padding: 2px 6px; }
+}
+
+@media (max-width: 420px) {
+  .nav-derecha { padding-right: 90px; }
+  .carrito { top: 8px; right: 8px; padding: 5px 8px; }
+}

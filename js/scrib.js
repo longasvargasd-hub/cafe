@@ -1,16 +1,23 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const botonesComprar = document.querySelectorAll(".btncomprar");
-    const carrito = document.getElementById("carrito");
-    const contador = document.getElementById("contador");
+// Seleccionamos el contador y todos los botones "Comprar"
+const contador = document.getElementById("contador");
+const botonesComprar = document.querySelectorAll(".btn:not(.btn-outline)");
 
-    let cantidad = 0;
+// Inicializamos el contador en 0
+let totalProductos = 0;
 
-    botonesComprar.forEach(boton => {
-        boton.addEventListener("click", () => {
-            cantidad++;
-            contador.textContent = cantidad;
+// Recorremos todos los botones "Comprar" y les agregamos evento de clic
+botonesComprar.forEach(boton => {
+  boton.addEventListener("click", (e) => {
+    e.preventDefault(); // Evita que se recargue la página por el <a href="#">
+    totalProductos++;
+    contador.textContent = totalProductos;
+  });
+});
 
-            carrito.classList.add("mostrar");
-        });
-    });
-})
+// Menú hamburguesa
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.navegacion');
+
+toggle.addEventListener('click', () => {
+  nav.classList.toggle('activa');
+});
